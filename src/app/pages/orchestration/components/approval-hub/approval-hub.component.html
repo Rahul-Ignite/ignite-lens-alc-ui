@@ -1,0 +1,100 @@
+<div class="space-y-6">
+  <!-- Section header -->
+  <header class="flex justify-between items-end">
+    <div>
+      <h2
+        class="font-headline text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-1"
+      >
+        Approval Hub
+      </h2>
+      <div class="h-1 w-8 bg-primary-fixed-dim rounded-full"></div>
+    </div>
+    <span class="text-[10px] font-bold text-slate-500 bg-slate-900 px-2 py-1 rounded">
+      REF: {{ refId }}
+    </span>
+  </header>
+
+  <!-- Approval card -->
+  <div
+    class="bg-surface-container-high rounded-xl p-8 border border-white/5 shadow-2xl backdrop-blur-md relative overflow-hidden"
+  >
+    <!-- AI badge -->
+    <div class="absolute top-0 right-0 p-4">
+      <span
+        class="bg-primary/10 text-primary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-primary/20"
+      >
+        AI Suggested Price: $24,400
+      </span>
+    </div>
+
+    <!-- Card heading -->
+    <div class="mb-10">
+      <h3 class="font-headline text-2xl font-black text-on-surface mb-2">
+        Pricing Correction Node
+      </h3>
+      <p class="text-on-surface-variant text-sm max-w-lg">
+        Adjust inventory valuation based on real-time competitor depreciation across 5 zip codes.
+      </p>
+    </div>
+
+    <!-- Form fields -->
+    <div class="space-y-8">
+      <div class="grid grid-cols-2 gap-6">
+        <!-- Execution price -->
+        <div class="space-y-2">
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-widest px-1">
+            New Execution Price
+          </label>
+          <input
+            [(ngModel)]="executionPrice"
+            type="text"
+            class="w-full bg-surface-container-lowest border-none rounded-lg p-4 text-on-surface font-headline font-bold text-lg focus:ring-2 focus:ring-secondary transition-all outline-none"
+          />
+        </div>
+
+        <!-- Threshold buffer (locked) -->
+        <div class="space-y-2">
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-widest px-1">
+            Threshold Buffer
+          </label>
+          <div
+            class="bg-surface-container-lowest rounded-lg p-4 text-on-surface font-headline font-bold text-lg opacity-50 select-none"
+          >
+            0.8%
+            <span class="text-xs text-slate-500 font-normal ml-2">Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit note -->
+      <div class="space-y-2">
+        <label class="text-[11px] font-bold text-slate-500 uppercase tracking-widest px-1">
+          Manager Reasonings / Audit Note
+        </label>
+        <textarea
+          [(ngModel)]="auditNote"
+          rows="3"
+          class="w-full bg-surface-container-lowest border-none rounded-lg p-4 text-sm text-on-surface-variant focus:ring-2 focus:ring-secondary transition-all outline-none resize-none"
+        ></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex gap-4 pt-4">
+        <button
+          (click)="onReject()"
+          class="flex-1 py-4 px-6 border border-error/20 text-error font-bold rounded-lg hover:bg-error/10 transition-all active:scale-95 flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined text-sm">close</span>
+          Reject
+        </button>
+        <button
+          (click)="onApprove()"
+          class="flex-[2] py-4 px-6 bg-gradient-to-br from-primary to-on-primary-container text-on-primary font-black rounded-lg hover:shadow-[0_0_20px_rgba(78,222,163,0.3)] transition-all active:scale-95 flex items-center justify-center gap-3"
+        >
+          <span class="material-symbols-outlined">bolt</span>
+          Approve &amp; Execute
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

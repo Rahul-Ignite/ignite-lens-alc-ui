@@ -1,0 +1,51 @@
+<div class="space-y-6">
+  <!-- Section header -->
+  <header>
+    <h2
+      class="font-headline text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-1"
+    >
+      System &amp; Compliance
+    </h2>
+    <div class="h-1 w-8 bg-secondary rounded-full"></div>
+  </header>
+
+  <!-- Core connectivity card -->
+  <div class="bg-surface-container-low rounded-xl p-5 border border-white/5">
+    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
+      Core Connectivity
+    </h3>
+    <div class="space-y-4">
+      @for (node of systemNodes; track node.label) {
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-on-surface">{{ node.label }}</span>
+          <span
+            class="w-2.5 h-2.5 rounded-full luminous-pip"
+            [class]="getStatusClass(node.status)"
+            [style.color]="getStatusColor(node.status)"
+          ></span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Live audit log placeholder -->
+  <div class="bg-surface-container-low rounded-xl p-5 border border-white/5">
+    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
+      Live Audit Log
+    </h3>
+    <div class="space-y-3">
+      <div class="text-[11px] text-slate-500 flex gap-2">
+        <span class="text-tertiary font-mono">14:32:01</span>
+        <span>Engine-8842 triggered pricing node</span>
+      </div>
+      <div class="text-[11px] text-slate-500 flex gap-2">
+        <span class="text-primary font-mono">14:31:44</span>
+        <span>DMS sync confirmed — 3 records</span>
+      </div>
+      <div class="text-[11px] text-slate-500 flex gap-2">
+        <span class="text-secondary font-mono">14:30:12</span>
+        <span>CRM outreach queue updated</span>
+      </div>
+    </div>
+  </div>
+</div>
